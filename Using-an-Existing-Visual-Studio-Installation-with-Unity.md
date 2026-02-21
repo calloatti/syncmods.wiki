@@ -1,5 +1,3 @@
-## FAQ: Using an Existing Visual Studio Installation with Unity
-
 ### Q: Do I need to reinstall Visual Studio through Unity Hub if I already have it?
 **A:** No, you don't. When Unity Hub prompts you to select modules during a new editor installation, simply uncheck the **Microsoft Visual Studio Community** box to skip the redundant installation.
 
