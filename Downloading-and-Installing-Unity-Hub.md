@@ -8,3 +8,6 @@ Unity Hub is the management tool for your Unity Editor versions and projects. Yo
 4. Launch Unity Hub.
 5. Sign in with your Unity ID. If you do not have one, you will need to create a free account.
 6. When prompted by Unity Hub, activate a free **Personal** license.
+
+### Q: Does installing Unity Hub automatically install a Unity Editor?
+**A:** No. Unity Hub is solely a management application. After installing the Hub, you must manually select and install the specific Unity Editor version you need from within the Hub interface.
