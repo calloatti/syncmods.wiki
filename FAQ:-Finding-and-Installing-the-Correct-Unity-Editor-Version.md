@@ -8,6 +8,8 @@ For example, if you are looking for the version used by Timberborn on Windows:
    > `Initialize engine version:`
 4. The number that follows (e.g., `6000.3.6f1 (bbb010bdb8a3)`) indicates that `6000.3.6f1` is the exact Unity Editor version you need.
 
+Or, check this link: https://github.com/mechanistry/timberborn-modding/blob/main/ProjectSettings/ProjectVersion.txt
+
 ---
 
 ### Q: Where do I download that specific version of Unity?
