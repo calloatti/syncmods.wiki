@@ -1,13 +1,14 @@
 This template references most Timberborn\Timberborn_Data\Managed files
 
 Edit the following:
-AssemblyName
-RootNamespace
-TimberbornPath
+* AssemblyName
+* RootNamespace
+* TimberbornPath
 
 $(ProjectName) evaluates to the name of the csproj file, so the mod folder in Mods will have this name
 
 PreBuild deletes everything in the Mods\$(ProjectName) folder except for workshop_data.json
+
 PostBuild copies to Mods\$(ProjectName) most common mod files
 
 ```
