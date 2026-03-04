@@ -1,60 +1,91 @@
+This template references most Timberborn\Timberborn_Data\Managed files
+
+Edit the following:
+AssemblyName
+RootNamespace
+TimberbornPath
+
+$(ProjectName) evaluates to the name of the csproj file, so the mod folder in Mods will have this name
+
+PreBuild deletes everything in the Mods\$(ProjectName) folder except for workshop_data.json
+PostBuild copies to Mods\$(ProjectName) most common mod files
+
 ```
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <AssemblyName>storagetweaks</AssemblyName>
-    <RootNamespace>Calloatti.StorageTweaks</RootNamespace>
+    <AssemblyName>grid</AssemblyName>
+    <RootNamespace>Calloatti.Grid</RootNamespace>
     <Platforms>AnyCPU</Platforms>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    
     <TimberbornPath>C:\Program Files (x86)\Steam\steamapps\common\Timberborn\Timberborn_Data\Managed</TimberbornPath>
   </PropertyGroup>
 
   <ItemGroup>
-    <Reference Include="$(TimberbornPath)\*.dll" Exclude="$(TimberbornPath)\System.*.dll;$(TimberbornPath)\mscorlib.dll;$(TimberbornPath)\netstandard.dll;$(TimberbornPath)\Microsoft.*.dll">
-      <Private>False</Private>
+    <Reference Include="$(TimberbornPath)\Timberborn.*.dll" />
+    <Reference Include="$(TimberbornPath)\Bindito.*.dll" />
+    <Reference Include="$(TimberbornPath)\UnityEngine.*.dll" />
+    <Reference Include="$(TimberbornPath)\Unity.*.dll" />
+
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(TimberbornPath)\Newtonsoft.Json.dll</HintPath>
     </Reference>
-  </ItemGroup>
-  
-<ItemGroup>
     <Reference Include="System.Collections.Immutable">
       <HintPath>$(TimberbornPath)\System.Collections.Immutable.dll</HintPath>
-      <Private>False</Private>
     </Reference>
     <Reference Include="System.Runtime.CompilerServices.Unsafe">
       <HintPath>$(TimberbornPath)\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
-      <Private>False</Private>
     </Reference>
     <Reference Include="System.Memory">
       <HintPath>$(TimberbornPath)\System.Memory.dll</HintPath>
+    </Reference>
+
+    <Reference Include="$(TimberbornPath)\AWSSDK.*.dll" />
+    <Reference Include="$(TimberbornPath)\protobuf-net*.dll" />
+    <Reference Include="$(TimberbornPath)\com.rlabrecque.steamworks.net.dll" />
+    <Reference Include="$(TimberbornPath)\Microsoft.Bcl.AsyncInterfaces.dll" />
+    <Reference Include="$(TimberbornPath)\Microsoft.Extensions.ObjectPool.dll" />
+    
+    <Reference Update="@(Reference)">
       <Private>False</Private>
     </Reference>
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>$(TimberbornPath)\Newtonsoft.Json.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Mathematics">
-      <HintPath>$(TimberbornPath)\Unity.Mathematics.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-  </ItemGroup>
-  
-    <ItemGroup>
-    <Reference Include="0Harmony">
-      <HintPath>C:\Program Files (x86)\Steam\steamapps\workshop\content\1062090\3284904751\0Harmony.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
+
+    <Compile Remove="_metadata\**" />
+    <EmbeddedResource Remove="_metadata\**" />
+    <None Remove="_metadata\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Localizations\enUS.csv"><CopyToOutputDirectory>Always</CopyToOutputDirectory></None>
-    <None Update="manifest.json"><CopyToOutputDirectory>Always</CopyToOutputDirectory></None>
-    <None Update="thumbnail.png"><CopyToOutputDirectory>Always</CopyToOutputDirectory></None>
+    <None Update="KeyBindingGroups\**\*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="KeyBindings\**\*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Localizations\**\*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Sprites\**\*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="ToolGroups\**\*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="manifest.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="thumbnail.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+    <Exec Command="powershell -Command &quot;Get-ChildItem '$(TargetDir)' -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force&quot;&#xD;&#xA;powershell -Command &quot;Get-ChildItem -Path '$(USERPROFILE)\Documents\Timberborn\Mods\$(ProjectName)' -Exclude 'workshop_data.json' -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force&quot;" /> 
+  </Target>
+
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="xcopy /Y /S /I &quot;$(TargetDir)*.*&quot; &quot;$(USERPROFILE)\Documents\Timberborn\Mods\$(ProjectName)\&quot;" />
+    <Exec Command="powershell -Command &quot;Copy-Item -Path '$(TargetDir)*' -Destination '$(USERPROFILE)\Documents\Timberborn\Mods\$(ProjectName)' -Recurse -Force&quot;" /> 
   </Target>
 
 </Project>
