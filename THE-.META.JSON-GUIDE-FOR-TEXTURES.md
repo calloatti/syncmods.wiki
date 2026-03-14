@@ -61,9 +61,11 @@ Format & Sizing:
 If you have a UI atlas that needs to stay crisp at all times and not wrap 
 around the edges, your `ruler-atlas.png.meta.json` would look like this:
 
+```
 {
   "isSprite": true,
   "ignoreMipmapLimits": true,
   "filterMode": "Bilinear",
   "textureFormat": "RGBA32"
 }
+```
